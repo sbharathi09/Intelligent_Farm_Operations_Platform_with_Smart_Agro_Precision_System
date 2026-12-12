@@ -1,0 +1,391 @@
+/* Base styles for the shared UI kit (components/ui/Button, Card, Input, Modal, Table) used by the farm module. */
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+
+.button { display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 8px 14px; border-radius: 8px; border: 1px solid transparent; font: inherit; font-size: 0.875rem; font-weight: 600; cursor: pointer; transition: background 0.15s, border-color 0.15s; }
+.button:disabled { opacity: 0.55; cursor: not-allowed; }
+.button-primary { background: var(--accent); color: var(--h-ffffff); }
+.button-primary:hover:not(:disabled) { background: var(--h-25623a); }
+.button-secondary { background: var(--h-ffffff); color: var(--text-h); border-color: var(--border); }
+.button-secondary:hover:not(:disabled) { background: var(--h-f0f5ef); }
+.button-ghost { background: transparent; color: var(--accent); }
+.button-ghost:hover:not(:disabled) { background: var(--accent-bg); }
+.button-danger { background: var(--h-b42318); color: var(--h-ffffff); }
+.button-danger:hover:not(:disabled) { background: var(--h-912018); }
+.button-sm { padding: 5px 10px; font-size: 0.8125rem; }
+.button-lg { padding: 11px 18px; font-size: 0.9375rem; }
+
+.icon-button { display: inline-flex; align-items: center; justify-content: center; width: 30px; height: 30px; border-radius: 8px; border: 1px solid var(--border); background: var(--h-ffffff); color: var(--text-h); cursor: pointer; }
+.icon-button:hover { background: var(--h-f0f5ef); }
+
+.field { display: grid; gap: 5px; margin-bottom: 12px; text-align: left; }
+.field-label { font-size: 0.8125rem; font-weight: 600; color: var(--text-h); }
+.field-control { width: 100%; box-sizing: border-box; padding: 8px 10px; border: 1px solid var(--h-cfd9cc); border-radius: 8px; background: var(--h-ffffff); font: inherit; color: var(--text-h); }
+.field-control[aria-invalid='true'] { border-color: var(--h-b42318); }
+.field-error { font-size: 0.75rem; color: var(--h-b42318); }
+
+.ui-card { background: var(--h-ffffff); border: 1px solid var(--border); border-radius: 12px; box-shadow: var(--shadow); text-align: left; }
+.ui-card-padding { padding: 18px; }
+
+.modal-backdrop { position: fixed; inset: 0; z-index: 50; display: grid; place-items: center; padding: 16px; background: rgba(20, 35, 25, 0.5); }
+.modal-panel { background: var(--h-ffffff); border-radius: 14px; width: min(520px, 100%); max-height: 92vh; overflow: auto; box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25); text-align: left; }
+.modal-header { display: flex; justify-content: space-between; gap: 12px; padding: 18px 20px 6px; }
+.modal-title { margin: 0; font-size: 1.125rem; font-weight: 600; }
+.modal-description { margin-top: 3px; font-size: 0.8125rem; color: var(--h-6b786f); }
+.modal-content { padding: 10px 20px 20px; }
+
+.table-wrap { overflow-x: auto; }
+.data-table { width: 100%; border-collapse: collapse; font-size: 0.875rem; text-align: left; }
+.data-table th { padding: 9px 12px; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--h-6b786f); border-bottom: 1px solid var(--border); white-space: nowrap; }
+.data-table td { padding: 10px 12px; border-bottom: 1px solid var(--h-eef3ec); vertical-align: middle; }
+.data-table tr:hover td { background: var(--h-f8fbf7); }
+.table-state, .table-empty { padding: 28px; text-align: center; color: var(--h-6b786f); }
+.table-state.error { color: var(--h-b42318); }
+
+/* Recovered AI assistant chat styles */
+.nav-label, .eyebrow { font-size: 0.625rem; font-weight: 700; letter-spacing: 1.4px; color: var(--h-91a397); }
+.live-dot, .pill-dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--h-4a9c5d); }
+.eyebrow { margin-bottom: 9px; }
+/* AI Farm Assistant */
+.farm-chat {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 0;
+  overflow: hidden;
+}
+.farm-chat-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 20px 24px;
+  border-bottom: 1px solid var(--h-e8ece6);
+}
+.farm-chat-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.farm-chat-avatar {
+  display: grid;
+  place-items: center;
+  width: 43px;
+  height: 43px;
+  border-radius: 12px;
+  background: var(--h-e2f1e5);
+  color: var(--h-267340);
+  font-size: 1.562rem;
+}
+.farm-chat-brand h2 {
+  margin: 0 0 5px;
+  font-size: 0.9375rem;
+}
+.farm-chat-brand p {
+  margin: 0;
+  color: var(--h-879087);
+  font-size: 0.6875rem;
+}
+.farm-chat-status {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--h-397747);
+  font-size: 0.6875rem;
+  white-space: nowrap;
+}
+.farm-chat-intro {
+  padding: 25px 24px 16px;
+}
+.farm-chat-intro h3 {
+  margin: 0 0 8px;
+  font-family: Manrope, sans-serif;
+  font-size: 1.312rem;
+  letter-spacing: -.5px;
+}
+.farm-chat-intro p {
+  max-width: 660px;
+  margin: 0;
+  color: var(--h-778176);
+  font-size: 0.75rem;
+  line-height: 1.7;
+}
+.farm-chat-suggestions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 9px;
+  padding: 0 24px 18px;
+}
+.farm-chat-suggestion {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 47px;
+  padding: 11px 13px;
+  border: 1px solid var(--h-e0e8dd);
+  border-radius: 8px;
+  background: var(--h-fbfcfa);
+  color: var(--h-465448);
+  text-align: left;
+  font-size: 0.6875rem;
+  line-height: 1.5;
+}
+.farm-chat-suggestion span {
+  color: var(--h-347846);
+}
+.farm-chat-suggestion:hover:not(:disabled) {
+  border-color: var(--h-8fba96);
+  background: var(--h-f0f7ee);
+}
+.farm-chat-messages {
+  display: grid;
+  gap: 13px;
+  max-height: 430px;
+  overflow-y: auto;
+  padding: 8px 24px 20px;
+  scroll-behavior: smooth;
+}
+.farm-chat-message {
+  width: fit-content;
+  max-width: 90%;
+  padding: 14px 16px;
+  border: 1px solid var(--h-e7ebe5);
+  border-radius: 10px;
+  background: var(--h-fafbf9);
+}
+.farm-chat-message.user {
+  justify-self: end;
+  border-color: var(--h-d9e9d9);
+  background: var(--h-edf6eb);
+}
+.farm-chat-message-label {
+  margin-bottom: 8px;
+  color: var(--h-758173);
+  font-size: 0.5625rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+.farm-chat-message p {
+  margin: 0;
+  color: var(--h-354239);
+  font-size: 0.75rem;
+  line-height: 1.8;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+.farm-chat-sources {
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid var(--h-e2e8df);
+  color: var(--h-526052);
+  font-size: 0.6875rem;
+}
+.farm-chat-sources summary {
+  cursor: pointer;
+  font-weight: 700;
+}
+.farm-chat-sources ul {
+  display: grid;
+  gap: 8px;
+  padding-left: 18px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+.farm-chat-thinking {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--h-778176);
+  font-size: 0.6875rem;
+  padding: 10px 0;
+}
+.thinking-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--h-43834e);
+  animation: farm-chat-pulse 1s ease-in-out infinite alternate;
+}
+@keyframes farm-chat-pulse {
+  from { opacity: .35; transform: translateY(0); }
+  to { opacity: 1; transform: translateY(-3px); }
+}
+.farm-chat-error {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin: 0 24px 14px;
+  padding: 12px;
+  border: 1px solid var(--h-f0d1cb);
+  border-radius: 7px;
+  background: var(--h-fff5f3);
+  color: var(--h-963d31);
+  font-size: 0.6875rem;
+  overflow-wrap: anywhere;
+}
+.farm-chat-error button {
+  flex-shrink: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font-weight: 700;
+}
+.farm-chat-form {
+  display: flex;
+  gap: 10px;
+  padding: 17px 24px;
+  border-top: 1px solid var(--h-e8ece6);
+  background: var(--h-ffffff);
+}
+.farm-chat-form input {
+  flex: 1;
+  min-width: 0;
+  padding: 12px 14px;
+  border: 1px solid var(--h-dfe5dd);
+  border-radius: 7px;
+  color: var(--h-354239);
+  font-size: 0.75rem;
+}
+.farm-chat-form input:focus {
+  border-color: var(--h-80ad87);
+  outline: 2px solid var(--h-e2f1e5);
+}
+.farm-chat-form button:disabled,
+.farm-chat-suggestion:disabled {
+  cursor: not-allowed;
+  opacity: .6;
+}
+.farm-chat-disclaimer {
+  margin: 0;
+  padding: 0 24px 19px;
+  color: var(--h-929a91);
+  font-size: 0.625rem;
+  line-height: 1.7;
+}
+@media (max-width: 650px) {
+  .farm-chat-header { padding: 16px 12px; }
+  .farm-chat-brand p { max-width: 185px; line-height: 1.5; }
+  .farm-chat-status { font-size: 0; }
+  .farm-chat-intro { padding: 20px 12px 14px; }
+  .farm-chat-intro h3 { font-size: 1.125rem; }
+  .farm-chat-suggestions {
+    grid-template-columns: 1fr;
+    padding: 0 12px 15px;
+  }
+  .farm-chat-messages { padding: 8px 12px 16px; }
+  .farm-chat-message { max-width: 96%; }
+  .farm-chat-form { padding: 12px; gap: 7px; }
+  .farm-chat-form button { font-size: 0.6875rem; }
+  .farm-chat-disclaimer { padding: 0 12px 15px; }
+  .farm-chat-error { margin: 0 12px 12px; }
+}
+/* Assistant polish */
+.farm-chat { background: var(--h-ffffff); border: 1px solid var(--h-e2eae0); border-radius: 16px; box-shadow: 0 1px 2px rgba(0,0,0,.04); overflow: hidden; }
+.farm-chat form { display: flex; align-items: center; gap: 10px; padding: 14px 20px; border-top: 1px solid var(--h-e2eae0); background: var(--h-fbfcfa); }
+.farm-chat form label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+.farm-chat form input { flex: 1; padding: 11px 14px; border: 1px solid var(--h-cfd9cc); border-radius: 10px; font: inherit; background: var(--h-ffffff); }
+.farm-chat form input:focus { outline: 2px solid var(--h-2f7b45); outline-offset: 1px; }
+.farm-chat form .btn { background: var(--h-2f7b45); color: var(--h-ffffff); border: 0; border-radius: 10px; padding: 11px 18px; font-weight: 600; cursor: pointer; }
+.farm-chat form .btn:hover:not(:disabled) { background: var(--h-25623a); }
+.farm-chat form .btn:disabled { opacity: .5; cursor: not-allowed; }
+.farm-chat-messages { max-height: 420px; overflow-y: auto; }
+.farm-chat-message.user { margin-left: auto; background: var(--h-e8f3ea); }
+
+/* ---- Page layout primitives used by the farm-management feature ---- */
+.page-heading-row { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+.page-heading-row > div:first-child { min-width: 0; }
+.page-title { margin: 0; font-size: 1.75rem; line-height: 1.2; font-weight: 600; letter-spacing: -0.01em; color: var(--h-1d2b24); }
+.page-description { margin: 6px 0 0; max-width: 42rem; font-size: 0.875rem; color: var(--h-6b7a70); }
+.page-heading-row .eyebrow { margin-bottom: 6px; }
+.inline-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.content-grid { display: grid; gap: 20px; grid-template-columns: 1fr; }
+@media (min-width: 640px) { .content-grid.two, .content-grid.four { grid-template-columns: repeat(2, 1fr); } .content-grid.three { grid-template-columns: repeat(3, 1fr); } }
+@media (min-width: 1024px) { .content-grid.four { grid-template-columns: repeat(4, 1fr); } }
+.content-grid[style] { margin-top: 0 !important; }
+.section-heading { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-top: 12px; }
+.section-heading h2 { margin: 0; font-size: 1.125rem; font-weight: 600; }
+.section-heading p { margin: 4px 0 0; font-size: 0.8125rem; color: var(--h-6b7a70); }
+.stat-card { padding: 20px 22px; display: flex; flex-direction: column; gap: 4px; }
+.stat-label { font-size: 0.6875rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--h-7b8a80); }
+.stat-value { margin: 6px 0 2px; font-size: 1.5rem; font-weight: 600; letter-spacing: -0.01em; color: var(--h-1d2b24); }
+.stat-note { font-size: 0.8125rem; color: var(--h-6b7a70); }
+.notice { align-items: center; gap: 10px; justify-content: flex-start; margin-bottom: 0; padding: 12px 16px; font-size: 0.8125rem; }
+.notice.warning { background: var(--h-fbf1dd); color: var(--h-8a5a12); border-color: var(--h-f0dcb0); }
+.table-primary { display: block; font-weight: 500; color: var(--h-1d2b24); }
+.table-secondary { display: block; font-size: 0.75rem; color: var(--h-7b8a80); margin-top: 2px; }
+.muted { color: var(--h-8a978e); }
+.form-actions { display: flex; justify-content: flex-end; gap: 12px; margin-top: 24px; }
+.form-error { color: var(--h-b42318); font-size: 0.8125rem; margin: 8px 0 0; }
+.back-link { display: inline-flex; align-items: center; gap: 6px; font-size: 0.875rem; font-weight: 500; color: var(--h-2f7b45); text-decoration: none; }
+.back-link:hover { text-decoration: underline; }
+.farm-meta { margin: 0; font-size: 0.8125rem; color: var(--h-6b7a70); }
+.list-search { margin: 0; }
+/* tables: comfortable cell padding */
+table th { padding: 12px 20px; }
+table td { padding: 16px 20px; }
+.pill-active { display: inline-flex; align-items: center; padding: 3px 10px; border-radius: 999px; background: var(--h-e8f3ea); color: var(--h-25623a); font-size: 0.75rem; font-weight: 600; }
+.row-actions { display: inline-flex; align-items: center; gap: 8px; }
+
+/* ---- AI assistant: full-width console (overrides earlier rules) ---- */
+.farm-chat {
+  display: flex;
+  flex-direction: column;
+  max-width: none;
+  width: 100%;
+  height: calc(100svh - 7.5rem);
+  min-height: 520px;
+  margin: 0;
+  border-radius: 16px;
+  box-shadow: 0 10px 40px -18px rgba(0, 0, 0, .55);
+}
+.farm-chat-header { padding: 18px 28px; flex-shrink: 0; }
+.farm-chat-brand h2 { font-size: 1.1rem; margin-bottom: 3px; }
+.farm-chat-brand p { font-size: 0.82rem; }
+.farm-chat-avatar { width: 48px; height: 48px; font-size: 1.6rem; border-radius: 14px; }
+.farm-chat-status { font-size: 0.82rem; }
+.farm-chat-body { flex: 1; min-height: 0; overflow-y: auto; scroll-behavior: smooth; display: flex; flex-direction: column; }
+.farm-chat-intro { padding: 32px 28px 16px; }
+.farm-chat-intro h3 { font-size: 1.75rem; }
+.farm-chat-intro p { font-size: 0.95rem; max-width: 760px; }
+.farm-chat-suggestions { grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; padding: 0 28px 20px; }
+.farm-chat-suggestion { min-height: 58px; padding: 14px 16px; font-size: 0.9rem; border-radius: 12px; transition: transform .15s, border-color .15s, background .15s; }
+.farm-chat-suggestion:hover:not(:disabled) { transform: translateY(-1px); }
+.farm-chat-messages { max-height: none; overflow: visible; padding: 8px 28px 24px; gap: 16px; margin-top: auto; }
+.farm-chat-message { max-width: min(78%, 900px); padding: 16px 20px; border-radius: 14px; }
+.farm-chat-message p { font-size: 0.98rem; line-height: 1.75; }
+.farm-chat-message-label { font-size: 0.7rem; }
+.farm-chat-sources { font-size: 0.85rem; }
+.farm-chat-thinking { font-size: 0.88rem; }
+.farm-chat-error { margin: 0 28px 12px; font-size: 0.88rem; flex-shrink: 0; }
+.farm-chat-form { flex-shrink: 0; padding: 16px 28px; }
+.farm-chat-form input { padding: 15px 18px; font-size: 1rem; border-radius: 12px; }
+.farm-chat-form .btn { padding-inline: 24px; border-radius: 12px; }
+.farm-chat-disclaimer { flex-shrink: 0; padding: 0 28px 16px; font-size: 0.78rem; }
+@media (max-width: 650px) {
+  .farm-chat { height: calc(100svh - 6rem); border-radius: 12px; }
+  .farm-chat-header, .farm-chat-intro, .farm-chat-form, .farm-chat-disclaimer { padding-inline: 14px; }
+  .farm-chat-suggestions, .farm-chat-messages { padding-inline: 14px; }
+  .farm-chat-error { margin-inline: 14px; }
+  .farm-chat-message { max-width: 94%; }
+  .farm-chat-intro h3 { font-size: 1.3rem; }
+}
+
+/* ---- General polish ---- */
+.panel, .stat-card { box-shadow: 0 1px 0 rgba(255,255,255,.02), 0 8px 24px -16px rgba(0,0,0,.5); transition: border-color .15s, transform .15s; }
+.stat-card:hover { border-color: var(--border); transform: translateY(-1px); }
+.data-table th { font-size: 0.75rem; }
+.data-table td { font-size: 0.92rem; }
+.farm-chat-form { background: transparent; border-top: 1px solid var(--border); }
+
+/* ---- Two-column forms ---- */
+.form-fields, .form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 18px;
+  align-items: start;
+}
+.form-fields > .form-full, .form-grid > .form-full { grid-column: 1 / -1; }
+.form-grid > .field-hint { grid-column: 1 / -1; }
+.form-grid .field { margin-bottom: 14px; }
+@media (max-width: 560px) {
+  .form-fields { grid-template-columns: 1fr; }
+}
